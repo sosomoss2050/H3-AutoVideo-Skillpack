@@ -1,0 +1,342 @@
+{
+ "120": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "MiniMax\\minimax_h3_audio_vae_fp32.safetensors"
+  }
+ },
+ "125": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "129",
+    0
+   ],
+   "guider": [
+    "126",
+    0
+   ],
+   "sampler": [
+    "123",
+    0
+   ],
+   "sigmas": [
+    "159",
+    0
+   ],
+   "latent_image": [
+    "136",
+    1
+   ]
+  }
+ },
+ "159": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "on_false": [
+    "167",
+    0
+   ],
+   "on_true": [
+    "201",
+    0
+   ],
+   "switch": [
+    "161",
+    0
+   ]
+  }
+ },
+ "119": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "MiniMax\\minimax_h3_video_vae_fp16.safetensors"
+  }
+ },
+ "131": {
+  "class_type": "ComfyMathExpression",
+  "inputs": {
+   "values.a": [
+    "132",
+    0
+   ],
+   "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+  }
+ },
+ "160": {
+  "class_type": "ComfySwitchNode",
+  "inputs": {
+   "on_false": [
+    "170",
+    0
+   ],
+   "on_true": [
+    "169",
+    0
+   ],
+   "switch": [
+    "161",
+    0
+   ]
+  }
+ },
+ "136": {
+  "class_type": "MiniMaxH3ReferenceToVideo",
+  "inputs": {
+   "clip": [
+    "128",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ],
+   "audio_vae": [
+    "120",
+    0
+   ],
+   "prompt": [
+    "138",
+    0
+   ],
+   "width": [
+    "115",
+    0
+   ],
+   "height": [
+    "115",
+    1
+   ],
+   "length": [
+    "131",
+    1
+   ],
+   "ref_image_size": "match"
+  }
+ },
+ "128": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+   "type": "minimax",
+   "device": "default"
+  }
+ },
+ "126": {
+  "class_type": "BasicGuider",
+  "inputs": {
+   "model": [
+    "143",
+    0
+   ],
+   "conditioning": [
+    "136",
+    0
+   ]
+  }
+ },
+ "123": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "167": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "143",
+    0
+   ],
+   "scheduler": "simple",
+   "steps": 20,
+   "denoise": 1
+  }
+ },
+ "122": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "125",
+    0
+   ],
+   "vae": [
+    "119",
+    0
+   ]
+  }
+ },
+ "121": {
+  "class_type": "VAEDecodeAudio",
+  "inputs": {
+   "samples": [
+    "125",
+    0
+   ],
+   "vae": [
+    "120",
+    0
+   ]
+  }
+ },
+ "201": {
+  "class_type": "ExtendIntermediateSigmas",
+  "inputs": {
+   "sigmas": [
+    "200",
+    0
+   ],
+   "steps": 2,
+   "start_at_sigma": 0.7500000000000001,
+   "end_at_sigma": 0,
+   "spacing": "linear"
+  }
+ },
+ "169": {
+  "class_type": "LoraLoaderModelOnly",
+  "inputs": {
+   "model": [
+    "147b",
+    0
+   ],
+   "lora_name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
+   "strength_model": 1.0000000000000002
+  }
+ },
+ "200": {
+  "class_type": "BasicScheduler",
+  "inputs": {
+   "model": [
+    "143",
+    0
+   ],
+   "scheduler": "beta",
+   "steps": 12,
+   "denoise": 1
+  }
+ },
+ "129": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 621376078811889
+  }
+ },
+ "161": {
+  "class_type": "PrimitiveBoolean",
+  "inputs": {
+   "value": true
+  }
+ },
+ "170": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "MiniMax\\Minimax-h3_Singularity_ref2va_v3_pruned_int8.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "229": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "122",
+    0
+   ],
+   "audio": [
+    "121",
+    0
+   ],
+   "frame_rate": 24,
+   "loop_count": 0,
+   "filename_prefix": "AnimateDiff-补帧",
+   "format": "video/h264-mp4",
+   "pingpong": false,
+   "save_output": false,
+   "pix_fmt": "yuv420p",
+   "crf": 19,
+   "save_metadata": true,
+   "trim_to_audio": false
+  }
+ },
+ "115": {
+  "class_type": "ResolutionSelector",
+  "inputs": {
+   "aspect_ratio": "16:9 (Widescreen)",
+   "megapixels": 1,
+   "multiple": 32
+  }
+ },
+ "132": {
+  "class_type": "PrimitiveFloat",
+  "inputs": {
+   "value": 5.0
+  }
+ },
+ "138": {
+  "class_type": "PrimitiveStringMultiline",
+  "inputs": {
+   "value": "subject_definitions:\n\n<Subject 1> is Keqing from <Picture 1>. Preserve her exact facial identity, hairstyle, outfit, body proportions, clothing construction, colors, accessories and natural appearance.\n\n<Picture 1> is the absolute master reference for both the character and the complete environment. Preserve the original background architecture, spatial arrangement, fixed objects, lighting direction, exposure, color palette and environmental perspective exactly.\n\n<Video 1> is the choreography and physical camera-movement reference. Reproduce the complete sword-form movement vocabulary, including the original attack order, body inclination, weight transfers, directional changes and movement trajectory. Adapt all sword movements into traditional Chinese sword-finger gestures performed directly with bare hands.\n\n<Audio 1> is the music timing reference. Follow the exact local musical accents and phrase structure.\n\n\nsummary:\n\nAn 8.00-second vertical 9:16 traveling Keqing sword-form finale. The character performs a connected sequence of advancing and retreating cross-steps, oblique body rotations, broad directional sword-finger cuts, a powerful lateral lunge and a decisive forward finishing strike.\n\nKeqing must travel visibly through the environment. The sequence develops through real footwork and full-body mechanics, culminating in a strong final sword-form pose.\n\nThis is not a stationary finger-gesture performance.\n\n\nretention_analysis:\n\n<Picture 1>: fully_preserved - character identity, outfit, body proportions, original environment, background architecture, lighting and color appearance.\n\n<Video 1>: partially_preserved - preserve the complete sword-form choreography, movement sequence, body mechanics, camera movement and directional changes. Convert physical sword-handling into bare-handed Chinese sword-finger gestures.\n\n<Audio 1>: reference - exact local musical timing, phrase structure and final accents.\n\n\ndetailed_description:\n\nCAMERA — FLOOR-LEVEL UPWARD HIP-ANCHOR SIDE VIEW:\n\nThe physical camera remains approximately 5–15 cm above the ground, looking upward from the side-rear of Keqing.\n\nRetain the same low floor-level upward perspective and lateral hip-anchor composition established by the preceding choreography.\n\nThe camera moves with her. It performs a continuous low lateral tracking movement, following her advancing and retreating floor path. Its relationship to her side-rear profile remains consistent.\n\nDo not switch to an eye-level camera, overhead view, frontal studio shot or static wide shot.\n\nKeep the full body and actual footwork visible while preserving a readable face and precise hand gestures.\n\nPHASE 1 — IMMEDIATE REVERSE ENTRY AND TRAVELING COUNTER-CUT (0.00–2.50s):\n\nAt 0.00 seconds, Keqing begins already inside an active traveling movement, with her center of gravity lowered and her upper body inclined diagonally.\n\nShe immediately drives off her supporting foot and takes a long cross-step toward the opposite side of the visible floor.\n\nHer right hand maintains the Chinese sword-finger configuration: index and middle fingers extended together, ring and little fingers folded, thumb securing the folded fingers.\n\nThe sword-finger first retracts beside her shoulder and then cuts diagonally across the torso line.\n\nHer left hand opens into a defensive palm, traveling in the opposite direction to establish a clear asymmetric arm composition.\n\nHer feet must visibly travel: one foot crosses through, the other pushes off and plants at a new location. Her hip rotation follows the foot placement, while her shoulders counter-rotate to create the characteristic slanted sword-form silhouette.\n\nAt approximately 1.80 seconds, she changes direction with a forceful step-through and performs a second short reverse cut.\n\nPHASE 2 — RAPID TRAVELING FOOTWORK AND DEEP SIDE LUNGE (2.50–5.40s):\n\nKeqing accelerates through a connected three-step traveling pattern.\n\nFirst, she drives laterally across the frame with a long leading step.\n\nSecond, the rear foot crosses behind and quickly opens into a wider stance.\n\nThird, she pushes off again and moves diagonally through the depth of the existing environment.\n\nThe right sword-finger alternates between a high diagonal slicing trajectory and a low horizontal return trajectory. Each hand movement is synchronized with the corresponding foot plant and body rotation.\n\nHer left palm alternates between a compact chest guard and a backward counterbalancing sweep.\n\nAt approximately 4.00 seconds, Keqing drops decisively into a deep side lunge.\n\nHer leading knee absorbs the weight. Her trailing leg extends long and low. Her pelvis and shoulders rotate in opposing directions, creating the exaggerated oblique body alignment associated with the Keqing sword-form pose.\n\nHer right sword-finger extends outward along the attack line, then retracts across her shoulder line as she prepares to rebound.\n\nDo not hold the lunge as a stationary pose. It must immediately drive into the next movement.\n\nPHASE 3 — EXPLOSIVE DIAGONAL ADVANCE AND FINAL SWORD-FORM FINISH (5.40–8.00s):\n\nKeqing forcefully pushes from the low lunge and travels diagonally forward through a decisive step-through.\n\nHer rear foot drives the movement, the leading foot lands at a new position, and her torso unwinds from the previous oblique angle.\n\nShe performs one final broad sword-finger cut: the right hand travels from a high shoulder position through a descending diagonal arc, while the left hand pulls back in a compact defensive guard.\n\nShe then takes a quick crossing step and pivots through the hips and planted foot, redirecting her body toward a strong side-facing finishing position.\n\nAt approximately 7.20 seconds, her final leading foot plants firmly. Her center of gravity lowers, her rear leg extends backward, and her torso inclines into the recognizable slanted sword-form silhouette.\n\nThe right sword-finger extends forward on the final musical accent. The left hand remains in a precise defensive position near the upper torso.\n\nAt 8.00 seconds, lock into a powerful, clean final martial pose.\n\nThe final pose is deliberate and sharply readable, with a stable lower-body foundation, clear finger geometry and a naturally inclined upper body.\n\nSPATIAL MOVEMENT AND BODY MECHANICS:\n\nThe character must occupy visibly different positions throughout the segment.\n\nUse genuine lateral translation, diagonal advances, retreating cross-steps and moving pivots.\n\nDo not replace the choreography with stationary hip swaying, arm waving or repeated upper-body twisting.\n\nThe pelvis, torso, shoulders, elbows, wrists and fingers must form one connected movement chain. Every change in direction must be supported by a visible foot placement and weight transfer.\n\nHAND GESTURE LOCK:\n\nNo physical sword, no prop weapon, no invisible sword-grip pose.\n\nThe sword action is represented entirely by the traditional Chinese two-finger sword gesture, with the index and middle fingers joined together and extended as one precise directional line.\n\nKeep finger anatomy stable, natural and clearly separated from the palm. The left hand performs open-palm defensive gestures.\n\nVISUAL AND PERFORMANCE LOCK:\n\nPreserve the exact character and original Picture 1 environment. Do not recreate the background from <Video 1>, add new objects, alter the lighting or redesign the costume.\n\nMaintain the established low-angle side-rear camera perspective and the existing visual-effects and color treatment.\n\nHer expression remains natural and focused. No dialogue, singing or lip-sync.\n\n\noverall_soundscape:\n\nUse only the supplied <Audio 1> music reference. Synchronize the traveling footwork, reverse cuts, low lunge, explosive rebound and final sword-finger strike with the corresponding musical accents.\n\nNo dialogue, no lip-sync, no additional weapon sounds, no artificial sword impacts.\n\n\nnon_diegetic_music:\n\nUse the exact supplied local segment of <Audio 1>. Preserve its original tempo, rhythmic structure, instrumentation and final musical accents. Do not restart, replace or reinterpret the soundtrack."
+  }
+ },
+ "143": {
+  "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+  "inputs": {
+   "model": [
+    "160",
+    0
+   ]
+  }
+ },
+ "147b": {
+  "class_type": "BlockSparseAttention",
+  "inputs": {
+   "model": [
+    "170",
+    0
+   ],
+   "selection": "spark-attn",
+   "start_percent": 0.2,
+   "end_percent": 1.0,
+   "dense_blocks": "1",
+   "min_tokens": 12288,
+   "extra_tokens": 256,
+   "sink_conditioning": "exact_kv_and_rows",
+   "verbose": false,
+   "selection.keep_percent": 20.0
+  }
+ },
+ "260": {
+  "class_type": "RTXVideoFrameGeneration",
+  "inputs": {
+   "images": [
+    "122",
+    0
+   ],
+   "generation_type": "frame rate multiplier",
+   "generation_type.multiplier": 2,
+   "mode": "MEDIUM",
+   "automatic_shot_change_detection": true,
+   "shot_change": false,
+   "image_encoding": "8-bit RGB"
+  }
+ },
+ "192": {
+  "class_type": "VHS_VideoCombine",
+  "inputs": {
+   "images": [
+    "260",
+    0
+   ],
+   "audio": [
+    "121",
+    0
+   ],
+   "frame_rate": 48,
+   "loop_count": 0,
+   "filename_prefix": "planA_fast",
+   "format": "video/h264-mp4",
+   "pix_fmt": "yuv420p",
+   "crf": 19,
+   "save_output": true
+  }
+ }
+}
