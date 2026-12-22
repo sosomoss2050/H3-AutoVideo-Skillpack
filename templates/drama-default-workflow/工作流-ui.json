@@ -3782,7 +3782,7 @@
     "save_metadata": true,
     "trim_to_audio": false,
     "pingpong": false,
-    "save_output": true,
+    "save_output": false,
     "videopreview": {
      "paused": false,
      "hidden": false,
@@ -3822,7 +3822,7 @@
     "save_metadata": true,
     "trim_to_audio": false,
     "pingpong": false,
-    "save_output": true,
+    "save_output": false,
     "videopreview": {
      "paused": false,
      "hidden": false,
@@ -4629,8 +4629,11 @@
     "save_metadata": true,
     "trim_to_audio": false,
     "pingpong": false,
-    "save_output": true,
+    "save_output": false,
     "no_preview": false
+   },
+   "widgets_values_named": {
+    "save_output": false
    }
   },
   {
