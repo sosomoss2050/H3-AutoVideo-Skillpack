@@ -2051,7 +2051,8 @@
      "type": "IMAGE",
      "links": [
       258,
-      447
+      447,
+      234
      ]
     }
    ],
@@ -2758,11 +2759,11 @@
     "widget_ue_connectable": {}
    },
    "widgets_values": [
-    "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+    "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
     1.0000000000000002
    ],
    "widgets_values_named": {
-    "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+    "lora_name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
     "strength_model": 1.0000000000000002
    }
   },
@@ -4812,6 +4813,140 @@
     "value": "subject_definitions:\n\n<Subject 1> is Keqing from <Picture 1>. Preserve her exact facial identity, hairstyle, outfit, body proportions, clothing construction, colors, accessories and natural appearance.\n\n<Picture 1> is the absolute master reference for both the character and the complete environment. Preserve the original background architecture, spatial arrangement, fixed objects, lighting direction, exposure, color palette and environmental perspective exactly.\n\n<Video 1> is the choreography and physical camera-movement reference. Reproduce the complete sword-form movement vocabulary, including the original attack order, body inclination, weight transfers, directional changes and movement trajectory. Adapt all sword movements into traditional Chinese sword-finger gestures performed directly with bare hands.\n\n<Audio 1> is the music timing reference. Follow the exact local musical accents and phrase structure.\n\n\nsummary:\n\nAn 8.00-second vertical 9:16 traveling Keqing sword-form finale. The character performs a connected sequence of advancing and retreating cross-steps, oblique body rotations, broad directional sword-finger cuts, a powerful lateral lunge and a decisive forward finishing strike.\n\nKeqing must travel visibly through the environment. The sequence develops through real footwork and full-body mechanics, culminating in a strong final sword-form pose.\n\nThis is not a stationary finger-gesture performance.\n\n\nretention_analysis:\n\n<Picture 1>: fully_preserved - character identity, outfit, body proportions, original environment, background architecture, lighting and color appearance.\n\n<Video 1>: partially_preserved - preserve the complete sword-form choreography, movement sequence, body mechanics, camera movement and directional changes. Convert physical sword-handling into bare-handed Chinese sword-finger gestures.\n\n<Audio 1>: reference - exact local musical timing, phrase structure and final accents.\n\n\ndetailed_description:\n\nCAMERA — FLOOR-LEVEL UPWARD HIP-ANCHOR SIDE VIEW:\n\nThe physical camera remains approximately 5–15 cm above the ground, looking upward from the side-rear of Keqing.\n\nRetain the same low floor-level upward perspective and lateral hip-anchor composition established by the preceding choreography.\n\nThe camera moves with her. It performs a continuous low lateral tracking movement, following her advancing and retreating floor path. Its relationship to her side-rear profile remains consistent.\n\nDo not switch to an eye-level camera, overhead view, frontal studio shot or static wide shot.\n\nKeep the full body and actual footwork visible while preserving a readable face and precise hand gestures.\n\nPHASE 1 — IMMEDIATE REVERSE ENTRY AND TRAVELING COUNTER-CUT (0.00–2.50s):\n\nAt 0.00 seconds, Keqing begins already inside an active traveling movement, with her center of gravity lowered and her upper body inclined diagonally.\n\nShe immediately drives off her supporting foot and takes a long cross-step toward the opposite side of the visible floor.\n\nHer right hand maintains the Chinese sword-finger configuration: index and middle fingers extended together, ring and little fingers folded, thumb securing the folded fingers.\n\nThe sword-finger first retracts beside her shoulder and then cuts diagonally across the torso line.\n\nHer left hand opens into a defensive palm, traveling in the opposite direction to establish a clear asymmetric arm composition.\n\nHer feet must visibly travel: one foot crosses through, the other pushes off and plants at a new location. Her hip rotation follows the foot placement, while her shoulders counter-rotate to create the characteristic slanted sword-form silhouette.\n\nAt approximately 1.80 seconds, she changes direction with a forceful step-through and performs a second short reverse cut.\n\nPHASE 2 — RAPID TRAVELING FOOTWORK AND DEEP SIDE LUNGE (2.50–5.40s):\n\nKeqing accelerates through a connected three-step traveling pattern.\n\nFirst, she drives laterally across the frame with a long leading step.\n\nSecond, the rear foot crosses behind and quickly opens into a wider stance.\n\nThird, she pushes off again and moves diagonally through the depth of the existing environment.\n\nThe right sword-finger alternates between a high diagonal slicing trajectory and a low horizontal return trajectory. Each hand movement is synchronized with the corresponding foot plant and body rotation.\n\nHer left palm alternates between a compact chest guard and a backward counterbalancing sweep.\n\nAt approximately 4.00 seconds, Keqing drops decisively into a deep side lunge.\n\nHer leading knee absorbs the weight. Her trailing leg extends long and low. Her pelvis and shoulders rotate in opposing directions, creating the exaggerated oblique body alignment associated with the Keqing sword-form pose.\n\nHer right sword-finger extends outward along the attack line, then retracts across her shoulder line as she prepares to rebound.\n\nDo not hold the lunge as a stationary pose. It must immediately drive into the next movement.\n\nPHASE 3 — EXPLOSIVE DIAGONAL ADVANCE AND FINAL SWORD-FORM FINISH (5.40–8.00s):\n\nKeqing forcefully pushes from the low lunge and travels diagonally forward through a decisive step-through.\n\nHer rear foot drives the movement, the leading foot lands at a new position, and her torso unwinds from the previous oblique angle.\n\nShe performs one final broad sword-finger cut: the right hand travels from a high shoulder position through a descending diagonal arc, while the left hand pulls back in a compact defensive guard.\n\nShe then takes a quick crossing step and pivots through the hips and planted foot, redirecting her body toward a strong side-facing finishing position.\n\nAt approximately 7.20 seconds, her final leading foot plants firmly. Her center of gravity lowers, her rear leg extends backward, and her torso inclines into the recognizable slanted sword-form silhouette.\n\nThe right sword-finger extends forward on the final musical accent. The left hand remains in a precise defensive position near the upper torso.\n\nAt 8.00 seconds, lock into a powerful, clean final martial pose.\n\nThe final pose is deliberate and sharply readable, with a stable lower-body foundation, clear finger geometry and a naturally inclined upper body.\n\nSPATIAL MOVEMENT AND BODY MECHANICS:\n\nThe character must occupy visibly different positions throughout the segment.\n\nUse genuine lateral translation, diagonal advances, retreating cross-steps and moving pivots.\n\nDo not replace the choreography with stationary hip swaying, arm waving or repeated upper-body twisting.\n\nThe pelvis, torso, shoulders, elbows, wrists and fingers must form one connected movement chain. Every change in direction must be supported by a visible foot placement and weight transfer.\n\nHAND GESTURE LOCK:\n\nNo physical sword, no prop weapon, no invisible sword-grip pose.\n\nThe sword action is represented entirely by the traditional Chinese two-finger sword gesture, with the index and middle fingers joined together and extended as one precise directional line.\n\nKeep finger anatomy stable, natural and clearly separated from the palm. The left hand performs open-palm defensive gestures.\n\nVISUAL AND PERFORMANCE LOCK:\n\nPreserve the exact character and original Picture 1 environment. Do not recreate the background from <Video 1>, add new objects, alter the lighting or redesign the costume.\n\nMaintain the established low-angle side-rear camera perspective and the existing visual-effects and color treatment.\n\nHer expression remains natural and focused. No dialogue, singing or lip-sync.\n\n\noverall_soundscape:\n\nUse only the supplied <Audio 1> music reference. Synchronize the traveling footwork, reverse cuts, low lunge, explosive rebound and final sword-finger strike with the corresponding musical accents.\n\nNo dialogue, no lip-sync, no additional weapon sounds, no artificial sword impacts.\n\n\nnon_diegetic_music:\n\nUse the exact supplied local segment of <Audio 1>. Preserve its original tempo, rhythmic structure, instrumentation and final musical accents. Do not restart, replace or reinterpret the soundtrack."
    },
    "color": "#232"
+  },
+  {
+   "id": 233,
+   "type": "BlockSparseAttention",
+   "pos": [
+    1700,
+    300
+   ],
+   "size": [
+    310,
+    266
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 338
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      338
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BlockSparseAttention"
+   },
+   "widgets_values": [
+    "spark-attn",
+    0.2,
+    1.0,
+    "1",
+    12288,
+    256,
+    "exact_kv_and_rows",
+    false,
+    20.0
+   ]
+  },
+  {
+   "id": 234,
+   "type": "RTXVideoFrameGeneration",
+   "pos": [
+    1900,
+    300
+   ],
+   "size": [
+    320,
+    246
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 447
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      447,
+      450
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RTXVideoFrameGeneration"
+   },
+   "widgets_values": [
+    "frame rate multiplier",
+    2,
+    "MEDIUM",
+    true,
+    false,
+    "8-bit RGB"
+   ]
+  },
+  {
+   "id": 235,
+   "type": "VHS_VideoCombine",
+   "pos": [
+    2200,
+    300
+   ],
+   "size": [
+    320,
+    286
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 450
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 440
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "VHS_VideoCombine"
+   },
+   "widgets_values": {
+    "frame_rate": 48,
+    "loop_count": 0,
+    "filename_prefix": "singularity_fast_48fps",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 19,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "no_preview": false
+   }
   }
  ],
  "links": [
@@ -4961,7 +5096,7 @@
   ],
   [
    338,
-   170,
+   233,
    0,
    169,
    0,
@@ -5537,7 +5672,7 @@
   ],
   [
    447,
-   122,
+   234,
    0,
    229,
    0,
@@ -5548,6 +5683,14 @@
    210,
    0,
    213,
+   0,
+   "IMAGE"
+  ],
+  [
+   450,
+   234,
+   0,
+   235,
    0,
    "IMAGE"
   ]

@@ -2051,7 +2051,8 @@
      "type": "IMAGE",
      "links": [
       258,
-      447
+      447,
+      241
      ]
     }
    ],
@@ -2712,11 +2713,11 @@
     "widget_ue_connectable": {}
    },
    "widgets_values": [
-    "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+    "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
     1.0000000000000002
    ],
    "widgets_values_named": {
-    "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+    "lora_name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
     "strength_model": 1.0000000000000002
    }
   },
@@ -4924,6 +4925,140 @@
     "divider#2": {},
     "➕ Add Lora": ""
    }
+  },
+  {
+   "id": 240,
+   "type": "BlockSparseAttention",
+   "pos": [
+    1700,
+    300
+   ],
+   "size": [
+    310,
+    266
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 341
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      341
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BlockSparseAttention"
+   },
+   "widgets_values": [
+    "spark-attn",
+    0.2,
+    1.0,
+    "1",
+    12288,
+    256,
+    "exact_kv_and_rows",
+    false,
+    20.0
+   ]
+  },
+  {
+   "id": 241,
+   "type": "RTXVideoFrameGeneration",
+   "pos": [
+    -100,
+    6110
+   ],
+   "size": [
+    320,
+    246
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 258
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      258,
+      455
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RTXVideoFrameGeneration"
+   },
+   "widgets_values": [
+    "frame rate multiplier",
+    2,
+    "MEDIUM",
+    true,
+    false,
+    "8-bit RGB"
+   ]
+  },
+  {
+   "id": 242,
+   "type": "VHS_VideoCombine",
+   "pos": [
+    2200,
+    300
+   ],
+   "size": [
+    320,
+    286
+   ],
+   "flags": {},
+   "order": 99,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 455
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 440
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "VHS_VideoCombine"
+   },
+   "widgets_values": {
+    "frame_rate": 48,
+    "loop_count": 0,
+    "filename_prefix": "singularity_fast_48fps",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 19,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "no_preview": false
+   }
   }
  ],
  "links": [
@@ -4969,7 +5104,7 @@
   ],
   [
    258,
-   122,
+   241,
    0,
    130,
    0,
@@ -5081,7 +5216,7 @@
   ],
   [
    341,
-   170,
+   240,
    0,
    160,
    0,
@@ -5669,6 +5804,14 @@
    0,
    191,
    22,
+   "IMAGE"
+  ],
+  [
+   455,
+   241,
+   0,
+   242,
+   0,
    "IMAGE"
   ]
  ],
